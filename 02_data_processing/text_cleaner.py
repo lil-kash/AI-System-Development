@@ -1,8 +1,14 @@
 """Basic text preprocessing utilities."""
 
 
+import string
+
+STOPWORDS = {"a", "an", "the", "is", "in", "of", "to", "and"}
+
+
 def clean_text(text: str) -> str:
-    return text.strip().lower()
+    translator = str.maketrans("", "", string.punctuation)
+    return text.strip().lower().translate(translator)
 
 
 def word_count(text: str) -> int:
@@ -12,7 +18,13 @@ def word_count(text: str) -> int:
     return len(cleaned.split())
 
 
+def remove_stopwords(text: str) -> list[str]:
+    words = clean_text(text).split()
+    return [word for word in words if word not in STOPWORDS]
+
+
 if __name__ == "__main__":
-    sample = "  Hello AI System Development World!  "
+    sample = "  Hello, welcome to the AI System Development World!  "
     print("Cleaned:", clean_text(sample))
     print("Word count:", word_count(sample))
+    print("Without stopwords:", remove_stopwords(sample))

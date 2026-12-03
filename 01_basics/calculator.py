@@ -14,7 +14,13 @@ def multiply(a: float, b: float) -> float:
 
 
 def divide(a: float, b: float) -> float:
+    if b == 0:
+        raise ValueError("Cannot divide by zero.")
     return a / b
+
+
+def power(base: float, exponent: float) -> float:
+    return base ** exponent
 
 
 if __name__ == "__main__":
@@ -22,3 +28,4 @@ if __name__ == "__main__":
     print("Subtract 10 - 5 =", subtract(10, 5))
     print("Multiply 10 * 5 =", multiply(10, 5))
     print("Divide 10 / 5 =", divide(10, 5))
+    print("Power 2 ** 3 =", power(2, 3))
