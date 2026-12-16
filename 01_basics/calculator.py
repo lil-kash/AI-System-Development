@@ -23,9 +23,16 @@ def power(base: float, exponent: float) -> float:
     return base ** exponent
 
 
+def modulo(a: float, b: float) -> float:
+    if b == 0:
+        raise ValueError("Cannot take modulo by zero.")
+    return a % b
+
+
 if __name__ == "__main__":
     print("Add 10 + 5 =", add(10, 5))
     print("Subtract 10 - 5 =", subtract(10, 5))
     print("Multiply 10 * 5 =", multiply(10, 5))
     print("Divide 10 / 5 =", divide(10, 5))
     print("Power 2 ** 3 =", power(2, 3))
+    print("Modulo 10 % 3 =", modulo(10, 3))
